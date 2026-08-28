@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables / API keys
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# Uploaded/generated data
+uploads/
+Data/
+
+# Chroma / vector database
+chroma_db/
+
+# Pickle files
+*.pkl
+
+# OS files
+.DS_Store
+Thumbs.db
