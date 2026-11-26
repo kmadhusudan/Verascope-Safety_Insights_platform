@@ -408,3 +408,71 @@ if uploaded_file is not None:
         st.success(
             "Analysis completed successfully!"
         )
+
+st.subheader("💬 Ask About Your Safety Data")
+
+if "analysis" in st.session_state:
+
+    # Store chat history
+    if "qa_messages" not in st.session_state:
+        st.session_state["qa_messages"] = []
+
+    # Display previous messages
+    for message in st.session_state["qa_messages"]:
+
+        with st.chat_message(message["role"]):
+            st.write(message["content"])
+
+    # Chat input
+    user_question = st.chat_input(
+        "Ask a question about the safety data..."
+    )
+
+    if user_question:
+
+        # Display user question
+        st.session_state["qa_messages"].append(
+            {
+                "role": "user",
+                "content": user_question
+            }
+        )
+
+        with st.chat_message("user"):
+            st.write(user_question)
+
+        # Call FastAPI
+        response = requests.post(
+            "http://127.0.0.1:8000/qa",
+            json={
+                "question": user_question
+            }
+        )
+
+        if response.status_code == 200:
+
+            answer = response.json()["answer"]
+
+            # Display answer
+            with st.chat_message("assistant"):
+                st.write(answer)
+
+            # Save answer to chat history
+            st.session_state["qa_messages"].append(
+                {
+                    "role": "assistant",
+                    "content": answer
+                }
+            )
+
+        else:
+
+            st.error(
+                f"Q&A failed: {response.text}"
+            )
+
+else:
+
+    st.info(
+        "Upload and analyze a CSV before asking questions."
+    )

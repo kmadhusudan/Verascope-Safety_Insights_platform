@@ -7,10 +7,12 @@ from analytics.schemas import SafetyClassification
 load_dotenv()
 def create_safety_classifier():
     llm=ChatOpenAI(
-        temperature=0
+        temperature=0,
+        model="gpt-4.1-mini"
     )
     structured_llm=llm.with_structured_output(
-        SafetyClassification
+        SafetyClassification,
+        method="function_calling"
     )
     prompt=ChatPromptTemplate.from_template(
         SAFETY_CLASSIFICATION_PROMPT
