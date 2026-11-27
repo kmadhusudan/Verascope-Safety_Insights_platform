@@ -582,7 +582,20 @@ df = pd.read_csv(
     BASE_DIR / "Data" / "trust_safety_data.csv",
     encoding="cp1252"
 )
-df.to_csv("C:/Users/Kumar Madhusudan/Desktop/data/safety_data.csv")
+
+
+import pandas as pd
+
+from analytics.data_quality import validate_dataset
+
+report = validate_dataset(df)
+
+print("\nDATA QUALITY REPORT")
+print("-------------------")
+
+for key, value in report.items():
+    print(f"\n{key}: {value}")
+
 
 
 
